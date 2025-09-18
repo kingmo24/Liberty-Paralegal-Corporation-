@@ -1,0 +1,1088 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Liberty Legal Hub — Book a Paralegal in Minutes</title>
+
+<!-- SEO -->
+<meta name="description" content="Uber-simple legal help with fixed fees. Book a vetted Ontario paralegal in minutes. Transparent pricing, secure messaging, and filings handled for you.">
+<meta name="theme-color" content="#2B5FFF"/>
+
+<style>
+  /* ===== Material-inspired baseline ===== */
+  * { box-sizing: border-box }
+  html,body{
+    margin:0; background:#F8FAFC; color:#0F172A;
+    font-family: ui-sans-serif, system-ui, "Segoe UI", Roboto, Arial, sans-serif;
+    overflow-x:hidden;
+  }
+  a{text-decoration:none;color:inherit}
+  img{max-width:100%;display:block}
+
+  :root{
+    --brand:#2B5FFF; --brandDark:#1E3AFF; --accent:#F59E0B;
+    --ink:#0F172A; --muted:#64748B; --border:#E2E8F0; --bg:#F8FAFC; --surface:#fff;
+    --elev1:0 1px 2px rgba(0,0,0,.06); --elev2:0 3px 8px rgba(0,0,0,.12);
+    --success:#065F46; --successBg:#ECFDF5; --successBorder:#A7F3D0;
+    --error:#B91C1C; --errorBg:#FEE2E2; --errorBorder:#FECACA;
+  }
+
+  .container{max-width:1180px;margin:0 auto;padding:0 16px}
+  .section{padding:64px 0}
+  .card{background:var(--surface);border:1px solid var(--border);border-radius:16px;padding:24px;box-shadow:var(--elev1);transition:box-shadow .2s,transform .05s}
+  .card:hover{box-shadow:var(--elev2)}
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;
+       padding:14px 18px;min-height:48px;font-weight:800;border-radius:12px;border:1px solid transparent;cursor:pointer;transition:.2s}
+  .btn-lg{padding:16px 22px;border-radius:14px;font-size:1.05rem;min-height:52px}
+  .btn-primary{background:var(--brand);color:#fff}
+  .btn-primary:hover{background:var(--brandDark)}
+  .btn-ghost{background:#fff;border-color:#CBD5E1}
+  .btn-ghost:hover{background:#F1F5F9}
+  .btn-outline{background:#fff;border:1px solid var(--brand);color:var(--brand)}
+  .btn:focus-visible{outline:none;box-shadow:0 0 0 3px rgba(43,95,255,.28)}
+
+  .pill{border:1px solid #CBD5E1;border-radius:12px;padding:10px 12px;background:#fff;cursor:pointer;font-size:.98rem;min-height:44px}
+  .pill:hover{border-color:var(--brand)}
+  .pill.active{border-color:var(--brand);background:#EEF2FF}
+  .badge{display:inline-flex;align-items:center;gap:.4rem;font-size:.78rem;border-radius:9999px;padding:.34rem .7rem;background:#F1F5F9;color:#475569;margin:.25rem 0}
+  .input, textarea, select{width:100%;border:1px solid #CBD5E1;border-radius:12px;padding:12px 14px;font-size:1rem;background:#fff;min-height:48px}
+  .input:focus, textarea:focus, select:focus{outline:none;border-color:var(--brand);box-shadow:0 0 0 3px rgba(43,95,255,.22)}
+  .muted{color:var(--muted)}
+  .grid{display:grid;gap:16px}
+  .grid-2{grid-template-columns:1fr}
+  .grid-3{grid-template-columns:1fr}
+  .row{display:flex;align-items:center;justify-content:space-between;gap:12px}
+  .hint{font-size:.88rem;color:var(--muted)}
+
+  /* Top info bar */
+  .bar{background:#111827;color:#E5E7EB;font-size:.92rem;line-height:1.2}
+  .bar .container.row{flex-wrap:wrap}
+  .bar .row{gap:12px;padding:9px 0}
+  @media (max-width:600px){
+    .bar{font-size:.85rem;padding-top:env(safe-area-inset-top)}
+    .bar .row{padding:6px 0;justify-content:flex-start}
+    .bar .container.row > .row{flex:1 1 100%}
+    .bar .container.row > .row:last-child{display:flex;justify-content:space-between;align-items:center;gap:8px}
+    #count{margin-left:auto;white-space:nowrap}
+  }
+
+  /* ===== Header (condensing on scroll) ===== */
+  .header{
+    position:sticky; top:0; z-index:50; background:#fff; border-bottom:1px solid var(--border);
+    transition:padding .18s ease, box-shadow .18s ease;
+  }
+  .header .row{padding:18px 0; transition:padding .18s ease}
+  .header .brand{display:flex;align-items:center;gap:10px}
+  .header .brand img{height:36px;width:auto;border-radius:6px;object-fit:cover;transition:height .18s ease}
+  .header nav{display:flex;gap:18px;font-weight:700;flex-wrap:wrap}
+  .header nav a{padding:8px 10px;border-radius:10px}
+  .header nav a:hover{background:#F1F5F9}
+  .header .actions{display:flex;gap:8px;flex-wrap:wrap}
+  /* Compact state */
+  .header.compact{box-shadow:0 6px 18px rgba(15,23,42,.06)}
+  .header.compact .row{padding:10px 0}
+  .header.compact .brand img{height:30px}
+  .header.compact nav a{padding:6px 8px}
+
+  /* Mobile menu */
+  .menu-btn{display:none;border:1px solid #CBD5E1;background:#fff;border-radius:10px;padding:8px 10px;font-weight:800}
+  .menu-btn:focus{outline:none;box-shadow:0 0 0 3px rgba(43,95,255,.22)}
+  @media (max-width:900px){
+    .menu-btn{display:inline-flex}
+    .header .container.row{flex-wrap:wrap}
+    .header nav{order:3;width:100%;display:none;gap:12px;padding:8px 0}
+    .header nav.open{display:flex;flex-wrap:wrap}
+    .header .actions{order:2;width:100%;justify-content:flex-start}
+    .header .actions .btn-lg{padding:12px 14px;font-size:.98rem;border-radius:10px}
+  }
+
+  .hero{background:linear-gradient(135deg,#EEF2FF 0%,#F8FAFC 60%)}
+  .hero h1{font-size:2.4rem;line-height:1.15;font-weight:900;margin:0}
+
+  .ribbon{position:absolute;top:-12px;right:-12px;background:var(--accent);color:#fff;padding:.35rem .6rem;border-radius:9999px;font-size:.75rem;font-weight:800}
+  .trustbar{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+  .logos{display:flex;flex-wrap:wrap;gap:18px;opacity:.85;margin-top:10px}
+  .logos img{height:26px}
+
+  /* ===== Sticky mobile CTA (auto hide on scroll) ===== */
+  .sticky-cta{
+    position:fixed; bottom:12px; left:50%; transform:translateX(-50%);
+    z-index:40; background:#fff; border:1px solid var(--border); border-radius:16px; box-shadow:0 10px 30px rgba(0,0,0,.08);
+    width:min(720px,92vw); padding:10px 14px; display:flex; gap:12px; align-items:center; justify-content:space-between;
+    transition:transform .24s ease, opacity .24s ease, visibility .24s ease;
+  }
+  .sticky-cta.hide{ transform:translate(-50%, 120%); opacity:0; visibility:hidden; }
+
+  /* FAQ */
+  .faq h3{margin:0}
+  .faq .q{display:flex;align-items:center;justify-content:space-between;cursor:pointer}
+  .faq .a{display:none;margin-top:8px;color:var(--muted)}
+
+  /* Exit modal */
+  .exit{position:fixed;inset:0;background:rgba(15,23,42,.6);display:none;place-items:center;z-index:60}
+  .exit .box{background:#fff;border-radius:16px;border:1px solid var(--border);max-width:560px;width:92vw;padding:20px}
+
+  /* Doc upload / chat */
+  .drop{border:2px dashed #CBD5E1;border-radius:16px;padding:18px;background:#F8FAFC}
+  .drop.drag{border-color:var(--brand);background:#EEF2FF}
+  .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+  .chip{background:#F1F5F9;color:#334155;border:1px solid #E2E8F0;border-radius:9999px;padding:.35rem .6rem;font-size:.82rem}
+  .chat{height:260px;overflow:auto;border:1px solid var(--border);border-radius:12px;padding:12px;background:#fff}
+  .bubble{max-width:84%;padding:10px 12px;border-radius:14px;margin:8px 0;font-size:.95rem;line-height:1.35}
+  .me{background:#EEF2FF;border:1px solid #C7D2FE;margin-left:auto}
+  .ai{background:#F1F5F9;border:1px solid #E2E8F0}
+  .tiny{font-size:.8rem;color:#64748B;margin-top:6px}
+
+  /* Notary calendar */
+  .cal{display:grid;gap:10px}
+  .cal-header{display:flex;align-items:center;justify-content:space-between}
+  .cal-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:8px}
+  .cal-day{display:flex;align-items:center;justify-content:center;border:1px solid var(--border);background:#fff;border-radius:10px;padding:10px;height:48px;font-weight:700;cursor:pointer}
+  .cal-day.muted{color:#94A3B8;background:#F8FAFC}
+  .cal-day.disabled{opacity:.5;cursor:not-allowed}
+  .cal-day.selected{border-color:var(--brand);box-shadow:0 0 0 3px rgba(43,95,255,.18)}
+  .time-list{display:flex;flex-wrap:wrap;gap:8px}
+  .time-pill{border:1px solid #CBD5E1;border-radius:12px;padding:10px 14px;background:#fff;cursor:pointer}
+  .time-pill.active{border-color:var(--brand);background:#EEF2FF}
+  .kicker{font-size:.86rem;color:#64748B;margin-bottom:6px}
+
+  /* Responsive grids */
+  @media (min-width:600px){
+    .hero h1{font-size:2.6rem}
+    .grid-3{grid-template-columns:repeat(2,1fr)}
+  }
+  @media (min-width:900px){
+    .grid-2{grid-template-columns:1fr 1fr}
+    .grid-3{grid-template-columns:repeat(3,1fr)}
+    .hero h1{font-size:2.9rem}
+  }
+
+  /* Calendar mobile: native picker + tidy layout */
+  .native-date{display:none}
+  @media (max-width:900px){
+    .grid-2{grid-template-columns:1fr}
+  }
+  @media (max-width:600px){
+    .section{padding:48px 0}
+    .btn, .pill{padding:12px 14px}
+    .btn-lg{padding:14px 18px}
+    .header .row{gap:10px}
+    nav a{font-size:.95rem}
+    .cal-desktop{display:none}
+    .native-date{display:block}
+    .native-date .input{font-size:1.02rem}
+    .time-list{gap:10px}
+    .time-pill{padding:12px 14px;font-weight:800}
+  }
+  @media (max-width:480px){
+    nav a{font-size:.93rem}
+  }
+</style>
+</head>
+<body>
+
+<!-- Top trust bar with countdown -->
+<div class="bar">
+  <div class="container row">
+    <div class="row" style="gap:10px">
+      <span>🔒 PIPEDA-compliant • LSO By-Law 9 trust controls</span>
+    </div>
+    <div class="row" style="gap:8px">
+      <span>Same-day intake slots close in</span>
+      <span id="count" style="display:inline-flex;gap:.35rem;align-items:center;font-weight:900;color:var(--error);background:var(--errorBg);border:1px solid var(--errorBorder);padding:.2rem .5rem;border-radius:8px">10:00</span>
+    </div>
+  </div>
+</div>
+
+<!-- Header -->
+<header class="header" id="siteHeader">
+  <div class="container row">
+    <div class="brand">
+      <!-- Updated logo -->
+      <img alt="Liberty Legal Hub" src="https://media.licdn.com/dms/image/v2/D4E22AQEv1ayYyKFfEQ/feedshare-shrink_2048_1536/B4EZldD5_HKQA4-/0/1758202930470?e=1761177600&v=beta&t=6VGLBNN5Xbj8-CwjW5Wr4f5ymTNhrTMNyd5gJK8SUq8"/>
+      <div style="font-weight:900">Liberty Legal Hub</div>
+    </div>
+
+    <!-- Mobile menu toggle -->
+    <button id="menu-btn" class="menu-btn" aria-controls="mainnav" aria-expanded="false">Menu</button>
+
+    <div class="actions">
+      <a href="#analyze" class="btn btn-outline btn-lg">Analyze My Case</a>
+      <a href="#funnel" class="btn btn-primary btn-lg">Get Started</a>
+    </div>
+
+    <!-- Nav links -->
+    <nav id="mainnav">
+      <a href="#how">How it Works</a>
+      <a href="#services">Services</a>
+      <a href="#pricing">Pricing</a>
+      <a href="#analyze">Analyze Docs</a>
+      <a href="#faq">FAQ</a>
+      <a href="#notary">Notary</a>
+    </nav>
+  </div>
+</header>
+
+<!-- HERO -->
+<section class="section hero">
+  <div class="container grid grid-2" style="align-items:center">
+    <div>
+      <h1>Uber-simple legal help. <span style="color:var(--brandDark)">Fixed fees.</span> Real experts.</h1>
+      <p class="muted" style="margin-top:12px;font-size:1.08rem">Match with a vetted Ontario paralegal in minutes. Transparent pricing, secure messaging, and filings handled for you.</p>
+      <div class="trustbar">
+        <span class="badge">⭐ 4.9/5 average rating</span>
+        <span class="badge">💳 Interac / Apple Pay</span>
+        <span class="badge">🛡️ End-to-end encryption</span>
+      </div>
+      <div class="logos">
+        <img alt="Visa" src="https://upload.wikimedia.org/wikipedia/commons/5/5e/Visa_Inc._logo.svg">
+        <img alt="Mastercard" src="https://upload.wikimedia.org/wikipedia/commons/2/2a/Mastercard-logo.svg">
+        <img alt="Apple Pay" src="https://upload.wikimedia.org/wikipedia/commons/b/b0/Apple_Pay_logo.svg">
+      </div>
+      <div style="margin-top:18px;display:flex;gap:12px;flex-wrap:wrap">
+        <a href="#funnel" class="btn btn-primary btn-lg">Start Free Case Intake</a>
+        <a href="#analyze" class="btn btn-ghost btn-lg">Upload Docs for Review</a>
+      </div>
+      <div style="margin-top:12px;display:inline-flex;gap:8px;align-items:center;background:var(--successBg);border:1px solid var(--successBorder);color:var(--success);padding:8px 12px;border-radius:12px;font-weight:800">
+        ✅ 7-day satisfaction guarantee
+      </div>
+    </div>
+
+    <!-- Funnel teaser -->
+    <div class="card" style="position:relative">
+      <div class="ribbon">Most booked</div>
+      <h3 style="margin:0 0 8px 0;font-weight:900">Book a free intake in two steps</h3>
+      <div class="muted">Choose a service</div>
+      <div id="teaser-services" class="grid" style="grid-template-columns:repeat(2,1fr);margin-top:8px"></div>
+      <a href="#funnel" class="btn btn-primary" style="margin-top:12px;width:100%">Continue →</a>
+      <div class="muted" style="font-size:.84rem;margin-top:6px">Avg match time: under 10 minutes.</div>
+    </div>
+  </div>
+</section>
+
+<!-- How it works -->
+<section id="how" class="section">
+  <div class="container">
+    <h2 style="font-size:2rem;font-weight:900;margin:0">How it works</h2>
+    <div class="grid grid-3" style="margin-top:16px">
+      <div class="card"><div style="height:40px;width:40px;background:var(--brand);color:#fff;border-radius:8px;display:grid;place-items:center;font-weight:900">1</div><h3>Tell us your issue</h3><p class="muted">Upload documents securely.</p></div>
+      <div class="card"><div style="height:40px;width:40px;background:var(--brand);color:#fff;border-radius:8px;display:grid;place-items:center;font-weight:900">2</div><h3>Get matched</h3><p class="muted">A vetted Liberty paralegal proposes a plan.</p></div>
+      <div class="card"><div style="height:40px;width:40px;background:var(--brand);color:#fff;border-radius:8px;display:grid;place-items:center;font-weight:900">3</div><h3>Resolve fast</h3><p class="muted">Fixed fees, status tracking, filings handled for you.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- Services -->
+<section id="services" class="section" style="background:#fff">
+  <div class="container">
+    <h2 style="font-size:2rem;font-weight:900;margin:0">Popular services</h2>
+    <div class="grid grid-3" style="margin-top:16px">
+      <div class="card"><h3>Eviction / LTB</h3><p style="color:var(--brandDark);font-weight:900">From $199</p><ul class="muted"><li>• N4/N5 review</li><li>• Hearing prep</li><li>• Representation</li></ul><a href="#funnel" class="btn btn-primary" style="margin-top:10px;width:100%">Start</a></div>
+      <div class="card"><h3>Small Claims</h3><p style="color:var(--brandDark);font-weight:900">From $349</p><ul class="muted"><li>• Demand letter</li><li>• Claim filing</li><li>• Settlement</li></ul><a href="#funnel" class="btn btn-primary" style="margin-top:10px;width:100%">Start</a></div>
+      <div class="card"><h3>Traffic Ticket</h3><p style="color:var(--brandDark);font-weight:900">From $149</p><ul class="muted"><li>• Disclosure</li><li>• Resolution</li><li>• Court appearance</li></ul><a href="#funnel" class="btn btn-primary" style="margin-top:10px;width:100%">Start</a></div>
+    </div>
+  </div>
+</section>
+
+<!-- FUNNEL (Booking) -->
+<a id="funnel"></a>
+<section class="section">
+  <div class="container">
+    <div class="card">
+      <div class="row" style="align-items:flex-start">
+        <div><h3 style="margin:0;font-size:1.35rem;font-weight:900">Book your free intake</h3><p class="muted">Step <span id="step-num">1</span> of 3</p></div>
+        <div title="Slots refresh hourly" style="display:inline-flex;gap:.35rem;align-items:center;font-weight:900;color:var(--error);background:var(--errorBg);border:1px solid var(--errorBorder);padding:.2rem .5rem;border-radius:8px">
+          ⏱ <span id="mini-count">10:00</span>
+        </div>
+      </div>
+
+      <!-- Step 1 -->
+      <div id="step-1" style="margin-top:10px">
+        <label style="font-weight:900">Which service do you need?</label>
+        <div id="service-list" class="grid" style="grid-template-columns:repeat(3,1fr);margin-top:8px"></div>
+        <div style="display:flex;justify-content:flex-end;margin-top:12px"><button id="to-2" class="btn btn-primary">Continue</button></div>
+      </div>
+
+      <!-- Step 2 -->
+      <div id="step-2" style="display:none;margin-top:10px">
+        <label style="font-weight:900">Your details</label>
+        <div class="grid" style="margin-top:8px">
+          <input id="name" class="input" placeholder="Full name" />
+          <input id="email" class="input" placeholder="Email" />
+          <input id="phone" class="input" placeholder="Phone (optional)" />
+          <textarea id="details" class="input" placeholder="Briefly describe your issue"></textarea>
+        </div>
+        <div class="muted" style="display:flex;justify-content:space-between;font-size:.92rem;margin-top:6px">
+          <span>By continuing you agree to our Terms & Privacy.</span><span>🔒 Secure</span>
+        </div>
+        <div class="row" style="margin-top:12px">
+          <button id="back-1" class="btn btn-ghost">Back</button>
+          <button id="to-3" class="btn btn-primary">Continue</button>
+        </div>
+      </div>
+
+      <!-- Step 3 -->
+      <div id="step-3" style="display:none;margin-top:10px">
+        <label style="font-weight:900">Pick a consultation slot</label>
+        <div id="slot-list" class="grid" style="grid-template-columns:repeat(2,1fr);margin-top:8px"></div>
+        <div class="row" style="margin-top:12px">
+          <button id="back-2" class="btn btn-ghost">Back</button>
+          <button id="confirm" class="btn btn-primary" disabled>Confirm Booking</button>
+        </div>
+      </div>
+
+      <!-- Done -->
+      <div id="step-done" style="display:none;margin-top:10px">
+        <div style="background:var(--successBg);border:1px solid var(--successBorder);color:var(--success);border-radius:14px;padding:16px">
+          <div style="font-weight:900">You're booked!</div>
+          <div id="summary" style="margin-top:.3rem"></div>
+          <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:10px">
+            <a id="fallbackMail" class="btn btn-primary">Open Email App</a>
+            <button id="copyEmail" class="btn btn-ghost">Copy Email Text</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ANALYZE DOCS -->
+<a id="analyze"></a>
+<section class="section" style="background:#fff">
+  <div class="container">
+    <div class="card">
+      <div class="row" style="align-items:flex-start">
+        <div>
+          <h3 style="margin:0;font-size:1.35rem;font-weight:900">Analyze your documents</h3>
+          <p class="muted">Chat through your case with uploaded files. To continue to your tailored action plan, provide your contact details.</p>
+        </div>
+        <div class="badge">Beta · On-device preview</div>
+      </div>
+
+      <!-- Step A: Upload -->
+      <div id="a-1" style="margin-top:12px">
+        <label style="font-weight:900">Step 1 · Upload case documents</label>
+        <div id="drop" class="drop" tabindex="0">
+          <div style="display:flex;gap:12px;align-items:center;flex-wrap:wrap">
+            <div style="height:40px;width:40px;background:#EEF2FF;border:1px solid #C7D2FE;border-radius:10px;display:grid;place-items:center;font-weight:900">+</div>
+            <div>
+              <div style="font-weight:800">Drag & drop files here (PDF, DOCX, PNG/JPG, TXT)</div>
+              <div class="hint">Up to 10 files, max 20MB each. We only read file names on-page. Full review happens after you submit.</div>
+            </div>
+          </div>
+          <input id="fileInput" type="file" multiple style="margin-top:12px" accept=".pdf,.doc,.docx,.png,.jpg,.jpeg,.txt,.heic,.tiff,.bmp,.gif,.webp"/>
+        </div>
+
+        <div id="fileChips" class="chips"></div>
+
+        <div style="display:flex;justify-content:flex-end;margin-top:12px">
+          <button id="a1-next" class="btn btn-primary" disabled>Continue</button>
+        </div>
+      </div>
+
+      <!-- Step B: Chat -->
+      <div id="a-2" style="display:none;margin-top:12px">
+        <label style="font-weight:900">Step 2 · Tell us what happened</label>
+        <div class="grid" style="margin-top:8px">
+          <div class="chat" id="chatBox" aria-live="polite"></div>
+          <div class="row" style="gap:8px">
+            <input id="chatInput" class="input" placeholder="Type a quick summary (e.g., tenant stopped paying since July, issued N4 on Aug 1)"/>
+            <button id="chatSend" class="btn btn-primary" type="button">Send</button>
+          </div>
+        </div>
+        <div class="tiny">Tip: avoid sensitive info here; full details can be shared securely after you submit.</div>
+        <div class="row" style="margin-top:12px">
+          <button id="a2-back" class="btn btn-ghost">Back</button>
+          <button id="a2-next" class="btn btn-primary" disabled>Continue</button>
+        </div>
+      </div>
+
+      <!-- Step C -->
+      <div id="a-3" style="display:none;margin-top:12px">
+        <label style="font-weight:900">Step 3 · Contact details (to view your analysis)</label>
+        <div class="grid" style="margin-top:8px">
+          <input id="aName" class="input" placeholder="Full name" />
+          <input id="aEmail" class="input" placeholder="Email" />
+          <input id="aPhone" class="input" placeholder="Phone (optional)" />
+        </div>
+        <div class="muted" style="display:flex;justify-content:space-between;font-size:.92rem;margin-top:6px">
+          <span>We’ll send your analysis and a suggested next step plan.</span><span>🔒 Secure</span>
+        </div>
+        <div class="row" style="margin-top:12px">
+          <button id="a3-back" class="btn btn-ghost">Back</button>
+          <button id="a3-next" class="btn btn-primary" disabled>Generate My Analysis</button>
+        </div>
+      </div>
+
+      <!-- Step D -->
+      <div id="a-done" style="display:none;margin-top:12px">
+        <div style="background:var(--successBg);border:1px solid var(--successBorder);color:var(--success);border-radius:14px;padding:16px">
+          <div style="font-weight:900">Preliminary analysis ready</div>
+          <div id="aSummary" style="margin-top:.3rem"></div>
+          <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:10px">
+            <a id="aMail" class="btn btn-primary">Open Email App</a>
+            <button id="aCopy" class="btn btn-ghost">Copy Email Text</button>
+          </div>
+        </div>
+        <div class="hint" style="margin-top:10px">This is a non-legal, preliminary triage. A licensed Ontario paralegal will confirm next steps after intake.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Pricing -->
+<section id="pricing" class="section" style="background:#fff">
+  <div class="container">
+    <h2 style="font-size:2rem;font-weight:900;margin:0">Simple, transparent pricing</h2>
+    <div class="grid grid-3" style="margin-top:16px">
+      <div class="card"><h3>Consult</h3><p style="color:var(--brandDark);font-weight:900;font-size:1.6rem">Free</p><ul class="muted"><li>• 15-min intake call</li><li>• Document check</li><li>• Next-step plan</li></ul><a href="#funnel" class="btn btn-primary" style="margin-top:10px;width:100%">Select</a></div>
+      <div class="card" style="position:relative"><div class="ribbon">Best value</div><h3>Essentials</h3><p style="color:var(--brandDark);font-weight:900;font-size:1.6rem">$199+</p><ul class="muted"><li>• Fixed-fee filing</li><li>• Secure messaging</li><li>• Status tracking</li></ul><a href="#funnel" class="btn btn-primary" style="margin-top:10px;width:100%">Select</a></div>
+      <div class="card"><h3>Priority</h3><p style="color:var(--brandDark);font-weight:900;font-size:1.6rem">$499+</p><ul class="muted"><li>• Expedited filing</li><li>• Same-day consult</li><li>• Dedicated support</li></ul><a href="#funnel" class="btn btn-primary" style="margin-top:10px;width:100%">Select</a></div>
+    </div>
+  </div>
+</section>
+
+<!-- Notary / Commissioning -->
+<a id="notary"></a>
+<section class="section" style="background:#fff">
+  <div class="container">
+    <div class="card">
+      <div class="row" style="align-items:flex-start">
+        <div>
+          <h3 style="margin:0;font-size:1.35rem;font-weight:900">Schedule a Notary / Commissioning</h3>
+          <p class="muted">Book a time for <strong>Notary Public Affidavit</strong> or <strong>Commissioning</strong>. Services provided in accordance with the <strong>Commissioners for Taking Affidavits Act (Ontario)</strong> and the <strong>Notaries Act (Ontario)</strong>.</p>
+        </div>
+        <div class="badge">New</div>
+      </div>
+
+      <div class="grid" style="grid-template-columns:1.1fr .9fr;gap:18px;margin-top:12px">
+        <!-- Calendar + times -->
+        <div>
+          <div class="kicker">Step 1 · Choose a date</div>
+
+          <!-- Desktop calendar -->
+          <div class="cal cal-desktop">
+            <div class="cal-header">
+              <button id="prevMonth" class="btn btn-ghost" type="button" aria-label="Previous month">←</button>
+              <div id="calTitle" style="font-weight:900"></div>
+              <button id="nextMonth" class="btn btn-ghost" type="button" aria-label="Next month">→</button>
+            </div>
+            <div class="cal-grid" id="calWeekdays"></div>
+            <div class="cal-grid" id="calDays"></div>
+          </div>
+
+          <!-- Mobile native date input -->
+          <div class="native-date">
+            <input id="nativeDate" class="input" type="date" />
+            <div class="hint" style="margin-top:6px">Tip: Use your phone’s date picker for a faster selection.</div>
+          </div>
+
+          <div style="margin-top:16px">
+            <div class="kicker">Step 2 · Pick a time</div>
+            <div id="timeList" class="time-list"></div>
+          </div>
+        </div>
+
+        <!-- Details -->
+        <div>
+          <div class="kicker">Step 3 · Your details</div>
+          <div class="grid">
+            <select id="notaryType" class="input">
+              <option value="Affidavit (Notary Public)">Affidavit (Notary Public)</option>
+              <option value="Statutory Declaration">Statutory Declaration</option>
+              <option value="Commissioning pursuant to the Act">Commissioning pursuant to the Act</option>
+              <option value="Other / Multiple Documents">Other / Multiple Documents</option>
+            </select>
+            <select id="notaryMode" class="input">
+              <option value="In-Person">In-Person</option>
+              <option value="Virtual (where permitted)">Virtual (where permitted)</option>
+            </select>
+            <input id="nName" class="input" placeholder="Full name" />
+            <input id="nEmail" class="input" placeholder="Email" />
+            <input id="nPhone" class="input" placeholder="Phone (optional)" />
+            <textarea id="nNotes" class="input" placeholder="Notes (e.g., number of documents, ID you will bring)"></textarea>
+          </div>
+
+          <div style="display:flex;justify-content:flex-end;gap:8px;margin-top:12px">
+            <button id="nConfirm" class="btn btn-primary" disabled>Request This Appointment</button>
+          </div>
+
+          <div id="nDone" style="display:none;margin-top:12px">
+            <div style="background:var(--successBg);border:1px solid var(--successBorder);color:var(--success);border-radius:14px;padding:16px">
+              <div style="font-weight:900">Request ready to send</div>
+              <div id="nSummary" class="hint" style="margin-top:.3rem"></div>
+              <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:10px">
+                <a id="nMail" class="btn btn-primary">Open Email App</a>
+                <button id="nCopy" class="btn btn-ghost">Copy Email Text</button>
+              </div>
+            </div>
+            <div class="hint" style="margin-top:10px">We’ll confirm availability or offer the closest alternative.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Footer -->
+<footer style="background:#0F172A;color:#E2E8F0;padding:32px 0">
+  <div class="container" style="display:grid;gap:20px;grid-template-columns:repeat(auto-fit,minmax(220px,1fr))">
+    <div>
+      <div style="display:flex;align-items:center;gap:10px">
+        <img alt="Liberty Legal Hub" src="https://media.licdn.com/dms/image/v2/D4E22AQEv1ayYyKFfEQ/feedshare-shrink_2048_1536/B4EZldD5_HKQA4-/0/1758202930470?e=1761177600&v=beta&t=6VGLBNN5Xbj8-CwjW5Wr4f5ymTNhrTMNyd5gJK8SUq8"
+             style="height:32px;width:auto;border-radius:6px;object-fit:cover"/>
+        <strong>Liberty Legal Hub</strong>
+      </div>
+      <p class="muted" style="margin-top:6px">© 2025 Liberty Legal Hub. All rights reserved.</p>
+    </div>
+    <div><h4>Company</h4><ul class="muted"><li>About</li><li>Careers</li><li>Contact</li></ul></div>
+    <div><h4>Legal</h4><ul class="muted"><li>Privacy</li><li>Terms</li><li>Cookies</li></ul></div>
+    <div><h4>Get help</h4><ul class="muted"><li>Help Centre</li><li>Support</li><li>Report an issue</li></ul></div>
+  </div>
+</footer>
+
+<!-- Sticky mobile CTA -->
+<div class="sticky-cta" id="stickyCta">
+  <div class="muted" style="font-weight:900">2 same-day slots left</div>
+  <div style="display:flex;gap:8px">
+    <a href="#analyze" class="btn btn-ghost">Analyze Docs</a>
+    <a href="#funnel" class="btn btn-primary">Book Now</a>
+  </div>
+</div>
+
+<!-- Exit-intent modal -->
+<div id="exit" class="exit">
+  <div class="box">
+    <div class="row">
+      <h3 style="margin:0;font-size:1.25rem;font-weight:900">Wait — grab a free consult</h3>
+      <button id="exit-close" class="btn btn-ghost">Close</button>
+    </div>
+    <p class="muted" style="margin:.25rem 0 12px 0">Share your email and we’ll hold a same-day intake slot for 30 minutes.</p>
+    <div style="display:flex;gap:8px;flex-wrap:wrap">
+      <input id="exit-email" class="input" placeholder="Email" style="flex:1 1 240px">
+      <a href="#funnel" id="exit-cta" class="btn btn-primary">Hold My Slot</a>
+    </div>
+  </div>
+</div>
+
+<script>
+/* ===== Utility ===== */
+const enc = s => encodeURIComponent(s || "");
+const safe = s => (s||"").replace(/[<>&]/g, m=>({ "<":"&lt;", ">":"&gt;", "&":"&amp;" }[m]));
+
+/* ===== Config ===== */
+const SERVICES = ["Landlord & Tenant","Small Claims","Traffic","Employment","WSIB / Injury","Other"];
+const SLOTS = ["Today 7:00 PM (Virtual)","Tomorrow 10:30 AM (Virtual)","Tomorrow 2:00 PM (In-Person)","Sep 19 · 9:00 AM (Virtual)","Sep 19 · 4:30 PM (Virtual)"];
+const WEBHOOK_URL = "";
+const DEST_EMAIL = "raqui.farooqui@gmail.com";
+
+/* ===== Header: compact on scroll ===== */
+(function(){
+  const header = document.getElementById('siteHeader');
+  let last = window.scrollY, compact = false;
+  const onScroll = () => {
+    const scrolled = window.scrollY > 8;
+    if (scrolled !== compact){
+      compact = scrolled;
+      header.classList.toggle('compact', compact);
+    }
+  };
+  onScroll();
+  window.addEventListener('scroll', onScroll, { passive:true });
+})();
+
+/* ===== Sticky CTA: hide on scroll down, show on scroll up ===== */
+(function(){
+  const cta = document.getElementById('stickyCta');
+  let lastY = window.scrollY;
+  let ticking = false;
+
+  function update(){
+    const y = window.scrollY;
+    const goingDown = y > lastY + 4;           // small dead-zone to avoid flicker
+    const goingUp = y < lastY - 4;
+    if (goingDown) cta.classList.add('hide');
+    else if (goingUp) cta.classList.remove('hide');
+    lastY = y;
+    ticking = false;
+  }
+  window.addEventListener('scroll', ()=>{
+    if(!ticking){ window.requestAnimationFrame(update); ticking = true; }
+  }, { passive:true });
+})();
+
+/* ===== Booking teaser pills ===== */
+function renderList(el, items, active, onSelect){
+  el.innerHTML = "";
+  items.forEach((t)=>{
+    const b = document.createElement("button");
+    b.type="button"; b.className="pill"+(t===active?" active":""); b.textContent=t;
+    b.onclick=()=>{ [...el.children].forEach(c=>c.classList.remove("active")); b.classList.add("active"); onSelect(t); };
+    el.appendChild(b);
+  });
+}
+renderList(document.getElementById("teaser-services"), SERVICES, SERVICES[0], ()=>{});
+
+/* ===== Booking Funnel ===== */
+let chosenService = SERVICES[0], chosenSlot = "";
+const stepNum = document.getElementById("step-num");
+const s1 = document.getElementById("step-1");
+const s2 = document.getElementById("step-2");
+const s3 = document.getElementById("step-3");
+const sd = document.getElementById("step-done");
+
+renderList(document.getElementById("service-list"), SERVICES, SERVICES[0], t=> chosenService=t);
+
+document.getElementById("to-2").onclick=()=>{ s1.style.display="none"; s2.style.display="block"; stepNum.textContent="2"; };
+document.getElementById("back-1").onclick=()=>{ s2.style.display="none"; s1.style.display="block"; stepNum.textContent="1"; };
+document.getElementById("to-3").onclick=()=>{
+  const name=document.getElementById("name").value.trim();
+  const email=document.getElementById("email").value.trim();
+  if(!name||!email){ alert("Please enter your name and email."); return; }
+  s2.style.display="none"; s3.style.display="block"; stepNum.textContent="3";
+};
+document.getElementById("back-2").onclick=()=>{ s3.style.display="none"; s2.style.display="block"; stepNum.textContent="2"; };
+
+/* Slots */
+const confirmBtn = document.getElementById("confirm");
+renderList(document.getElementById("slot-list"), SLOTS, "", t=>{ chosenSlot=t; confirmBtn.disabled=false; });
+
+confirmBtn.onclick = async ()=>{
+  const name=document.getElementById("name").value.trim();
+  const email=document.getElementById("email").value.trim();
+  const phone=document.getElementById("phone").value.trim();
+  const details=document.getElementById("details").value.trim();
+
+  if(WEBHOOK_URL){
+    try{
+      await fetch(WEBHOOK_URL,{method:"POST",headers:{"Content-Type":"application/json"},
+        body:JSON.stringify({type:"intake_booking",service:chosenService,slot:chosenSlot,name,email,phone,details,source:"site",ts:new Date().toISOString()})});
+    }catch(e){ console.warn("Webhook error",e); }
+  }
+
+  s3.style.display="none"; sd.style.display="block"; stepNum.textContent="✓";
+  document.getElementById("summary").innerHTML =
+    `We matched you for <strong>${safe(chosenService)}</strong>.<br/>
+     Your intake is scheduled: <strong>${safe(chosenSlot || "TBD")}</strong>.<br/>
+     A confirmation will be sent to <strong>${safe(email)}</strong>.`;
+
+  const subject = enc("Liberty Paralegal Corporation");
+  const lines = [
+    "Hi Liberty Paralegal Corporation Team,",
+    "",
+    "I saw your website and would like to request a time to meet.",
+    "",
+    `Name: ${name}`,
+    `Email: ${email}`,
+    `Phone: ${phone || "N/A"}`,
+    `Selected Service: ${chosenService}`,
+    `Preferred Slot: ${chosenSlot || "First available"}`,
+    "",
+    "Brief Details:",
+    (details || "(none provided)"),
+    "",
+    "Thanks!",
+    name
+  ];
+  const body = enc(lines.join("\n"));
+  const mailto = `mailto:${encodeURIComponent(DEST_EMAIL)}?subject=${subject}&body=${body}`;
+  setTimeout(()=>{ window.location.href = mailto; }, 300);
+  const fb = document.getElementById("fallbackMail"); if (fb) fb.setAttribute("href", mailto);
+  const copyBtn = document.getElementById("copyEmail");
+  if (copyBtn && navigator.clipboard) {
+    copyBtn.onclick = async () => {
+      try{
+        await navigator.clipboard.writeText(`To: ${DEST_EMAIL}\nSubject: Liberty Paralegal Corporation\n\n${decodeURIComponent(body)}`);
+        copyBtn.textContent = "Copied!"; setTimeout(()=> copyBtn.textContent = "Copy Email Text", 1600);
+      }catch(e){ alert("Copy failed. Please try the Open Email App button."); }
+    };
+  }
+};
+
+/* Countdown */
+(function(){
+  const el1=document.getElementById("count"), el2=document.getElementById("mini-count");
+  let s=600; function tick(){
+    const m=String(Math.floor(s/60)).padStart(2,"0"), n=String(s%60).padStart(2,"0");
+    if(el1) el1.textContent=`${m}:${n}`; if(el2) el2.textContent=`${m}:${n}`;
+    s = s>0 ? s-1 : 0;
+  } tick(); setInterval(tick,1000);
+})();
+
+/* FAQ accordion */
+document.querySelectorAll(".faq .q").forEach(q=>{
+  q.addEventListener("click",()=>{
+    const a=q.parentElement.querySelector(".a");
+    const plus=q.querySelector("b");
+    const open=a.style.display==="block";
+    a.style.display=open?"none":"block";
+    plus.textContent=open?"+":"–";
+  });
+});
+
+/* Exit-intent (desktop only) */
+(function(){
+  const exit=document.getElementById("exit");
+  let exitShown=false;
+  function showExit(){ if(exitShown) return; exitShown=true; exit.style.display="grid"; }
+  document.addEventListener("mouseout",(e)=>{ if(window.innerWidth>900 && e.clientY<=0) showExit(); });
+  document.getElementById("exit-close").onclick=()=> exit.style.display="none";
+  document.getElementById("exit-cta").onclick=()=> exit.style.display="none";
+})();
+
+/* ===== Analyze Docs (minimal behavior unchanged) ===== */
+let uploadedFiles = [], chatTurns = [];
+const drop = document.getElementById("drop");
+const fileInput = document.getElementById("fileInput");
+const fileChips = document.getElementById("fileChips");
+const a1Next = document.getElementById("a1-next");
+const a1 = document.getElementById("a-1");
+const a2 = document.getElementById("a-2");
+const a3 = document.getElementById("a-3");
+const aDone = document.getElementById("a-done");
+const chatBox = document.getElementById("chatBox");
+const chatInput = document.getElementById("chatInput");
+const chatSend = document.getElementById("chatSend");
+const a2Back = document.getElementById("a2-back");
+const a2Next = document.getElementById("a2-next");
+const a3Back = document.getElementById("a3-back");
+const a3Next = document.getElementById("a3-next");
+const aName = document.getElementById("aName");
+const aEmail = document.getElementById("aEmail");
+const aPhone = document.getElementById("aPhone");
+const aSummary = document.getElementById("aSummary");
+const aMail = document.getElementById("aMail");
+const aCopy = document.getElementById("aCopy");
+
+["dragenter","dragover"].forEach(evt=>{
+  drop.addEventListener(evt,(e)=>{ e.preventDefault(); e.stopPropagation(); drop.classList.add("drag"); });
+});
+["dragleave","drop"].forEach(evt=>{
+  drop.addEventListener(evt,(e)=>{ e.preventDefault(); e.stopPropagation(); drop.classList.remove("drag"); });
+});
+drop.addEventListener("drop",(e)=>{
+  const files = Array.from(e.dataTransfer.files||[]);
+  addFiles(files);
+});
+fileInput.addEventListener("change",(e)=> addFiles(Array.from(e.target.files||[])));
+
+function addFiles(files){
+  const max = 10, maxMB = 20;
+  for(const f of files){
+    if(uploadedFiles.length >= max) { alert("Max 10 files."); break; }
+    if((f.size||0) > maxMB*1024*1024){ alert(`${f.name} is over ${maxMB}MB`); continue; }
+    uploadedFiles.push(f);
+  }
+  renderChips();
+  a1Next.disabled = uploadedFiles.length===0;
+}
+function renderChips(){
+  fileChips.innerHTML = "";
+  uploadedFiles.forEach((f,i)=>{
+    const c = document.createElement("span");
+    c.className="chip";
+    c.textContent = `${f.name} · ${(f.size/1024/1024).toFixed(2)}MB`;
+    c.title = "Click to remove";
+    c.style.cursor="pointer";
+    c.onclick = ()=>{ uploadedFiles.splice(i,1); renderChips(); a1Next.disabled = uploadedFiles.length===0; };
+    fileChips.appendChild(c);
+  });
+}
+a1Next.onclick = ()=>{ a1.style.display="none"; a2.style.display="block"; bootChat(); };
+function bootChat(){ chatBox.innerHTML=""; addAI("Thanks for uploading your files. In one sentence, what outcome are you hoping for?"); }
+function addMsg(text, who="me"){
+  const b = document.createElement("div");
+  b.className = "bubble " + (who==="me"?"me":"ai");
+  b.innerHTML = safe(text);
+  chatBox.appendChild(b);
+  chatBox.scrollTop = chatBox.scrollHeight;
+}
+function addAI(text){ addMsg(text,"ai"); }
+function addMe(text){ addMsg(text,"me"); }
+function quickScore(summary){
+  const s = (summary||"").toLowerCase();
+  let score = 50;
+  const plus = ["evidence","written","photos","contract","lease","served","registered","timeline","witness","disclosure"];
+  const minus = ["no proof","cash only","verbal","lost","missed","late","expired","no service"];
+  plus.forEach(k=>{ if(s.includes(k)) score+=5; });
+  minus.forEach(k=>{ if(s.includes(k)) score-=7; });
+  score = Math.max(10, Math.min(95, score + Math.min(uploadedFiles.length*3, 15)));
+  return score;
+}
+chatSend.onclick = ()=>{
+  const val = chatInput.value.trim();
+  if(!val) return;
+  addMe(val);
+  chatTurns.push({role:"user",content:val});
+  if(chatTurns.length===1){
+    setTimeout(()=> addAI("Got it. Rough timeline? Include key dates (e.g., notice served Aug 1, payment due Aug 15)."), 400);
+  }else if(chatTurns.length===2){
+    setTimeout(()=> addAI("Thanks. Any documents you uploaded that support this (e.g., lease, demand letter, photos)?"), 400);
+  }else{
+    setTimeout(()=> { addAI("Looks good. Click Continue for your preliminary strength score and next steps."); a2Next.disabled = false; }, 400);
+  }
+  chatInput.value="";
+};
+chatInput.addEventListener("keydown",(e)=>{ if(e.key==="Enter"){ e.preventDefault(); chatSend.click(); } });
+
+a2Back.onclick = ()=>{ a2.style.display="none"; a1.style.display="block"; };
+a2Next.onclick = ()=>{ a2.style.display="none"; a3.style.display="block"; };
+[aName,aEmail].forEach(el=> el.addEventListener("input",()=> a3Next.disabled = !(aName.value.trim() && aEmail.value.trim())));
+a3Back.onclick = ()=>{ a3.style.display="none"; a2.style.display="block"; };
+
+a3Next.onclick = async ()=>{
+  const name=aName.value.trim(), email=aEmail.value.trim(), phone=(aPhone.value||"").trim();
+  const userSummary = (chatTurns.map(t=>t.role==="user"?t.content:"").join(" • ")||"(no summary)");
+  const score = quickScore(userSummary);
+  const tags = uploadedFiles.map(f=>f.name).slice(0,8).join(", ");
+  const svcGuess = "General";
+
+  const verdict = score>=75 ? "Strong" : score>=55 ? "Moderate" : "Needs Work";
+  aSummary.innerHTML = `
+    <div>Service area (best guess): <strong>${safe(svcGuess)}</strong></div>
+    <div>Files received: <strong>${uploadedFiles.length}</strong> ${uploadedFiles.length?`<span class="hint">(${safe(tags)})</span>`:""}</div>
+    <div style="margin-top:6px">Preliminary strength score: <strong>${score}/100</strong> — <span style="font-weight:900">${verdict}</span></div>
+    <ul class="muted" style="margin-top:6px">
+      <li>• This triage is informational, not legal advice.</li>
+      <li>• A licensed paralegal will verify deadlines, service, and evidence.</li>
+      <li>• Next step: we’ll review and propose a fixed-fee plan.</li>
+    </ul>
+  `;
+  const subject = enc("Liberty Paralegal Corporation — Document Analysis");
+  const lines = [
+    "Hi Liberty Paralegal Corporation Team,",
+    "",
+    "Please review my uploaded case documents and preliminary analysis.",
+    "",
+    `Name: ${name}`, `Email: ${email}`, `Phone: ${phone || "N/A"}`,
+    `Service (guess): ${svcGuess}`, "", "Preliminary summary:", userSummary, "",
+    `Files (${uploadedFiles.length}): ${tags || "(none listed)"}`,
+    `Preliminary strength score: ${score}/100 (${verdict})`, "",
+    "I'd like to book the earliest available intake.", "Thanks!", name
+  ];
+  const body = enc(lines.join("\n"));
+  const mailto = `mailto:${encodeURIComponent(DEST_EMAIL)}?subject=${subject}&body=${body}`;
+  aMail.setAttribute("href", mailto);
+  aCopy.onclick = async ()=>{ try{
+      await navigator.clipboard.writeText(`To: ${DEST_EMAIL}\nSubject: Liberty Paralegal Corporation — Document Analysis\n\n${decodeURIComponent(body)}`);
+      aCopy.textContent="Copied!"; setTimeout(()=> aCopy.textContent="Copy Email Text", 1600);
+    }catch(e){ alert("Copy failed. Use Open Email App instead."); }
+  };
+  a3.style.display="none"; aDone.style.display="block";
+  setTimeout(()=>{ window.location.href = mailto; }, 350);
+};
+
+/* Mobile menu toggle */
+(function(){
+  const btn = document.getElementById('menu-btn');
+  const nav = document.getElementById('mainnav');
+  if(btn && nav){
+    btn.addEventListener('click', ()=>{
+      const isOpen = nav.classList.toggle('open');
+      btn.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+      btn.textContent = isOpen ? 'Close' : 'Menu';
+    });
+  }
+})();
+
+/* ===== Notary Calendar ===== */
+(function(){
+  const weekdays = ["Sun","Mon","Tue","Wed","Thu","Fri","Sat"];
+  const calWeekdays = document.getElementById('calWeekdays');
+  const calDays = document.getElementById('calDays');
+  const calTitle = document.getElementById('calTitle');
+  const prevBtn = document.getElementById('prevMonth');
+  const nextBtn = document.getElementById('nextMonth');
+  const nativeDate = document.getElementById('nativeDate');
+
+  const timeList = document.getElementById('timeList');
+  const nConfirm = document.getElementById('nConfirm');
+  const nDone = document.getElementById('nDone');
+  const nSummary = document.getElementById('nSummary');
+  const nMail = document.getElementById('nMail');
+  const nCopy = document.getElementById('nCopy');
+
+  const nType = document.getElementById('notaryType');
+  const nMode = document.getElementById('notaryMode');
+  const nName = document.getElementById('nName');
+  const nEmail = document.getElementById('nEmail');
+  const nPhone = document.getElementById('nPhone');
+  const nNotes = document.getElementById('nNotes');
+
+  if (calWeekdays) {
+    calWeekdays.innerHTML = "";
+    weekdays.forEach(w=>{
+      const d=document.createElement('div');
+      d.textContent=w;
+      d.style.textAlign='center';
+      d.style.fontWeight='800';
+      d.style.color='#64748B';
+      calWeekdays.appendChild(d);
+    });
+  }
+
+  let viewDate = new Date();
+  let selectedISO = "";
+  let selectedTime = "";
+
+  function pad(n){ return String(n).padStart(2,'0'); }
+  function ymd(d){ return `${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`; }
+  function niceDate(d){ return d.toLocaleDateString(undefined,{weekday:'short',month:'short',day:'numeric',year:'numeric'}); }
+  function fromISO(iso){ const [y,m,day]=iso.split('-').map(Number); return new Date(y, m-1, day); }
+
+  function renderCalendar(){
+    if(!calDays || !calTitle) return;
+    const today = new Date(); today.setHours(0,0,0,0);
+    const vm = new Date(viewDate.getFullYear(), viewDate.getMonth(), 1);
+
+    const prevMonthDate = new Date(vm); prevMonthDate.setMonth(vm.getMonth()-1);
+    if(prevBtn) prevBtn.disabled = prevMonthDate < new Date(today.getFullYear(), today.getMonth(), 1);
+
+    calTitle.textContent = vm.toLocaleString(undefined, {month:'long', year:'numeric'});
+    calDays.innerHTML = "";
+    const firstDay = new Date(vm.getFullYear(), vm.getMonth(), 1);
+    const startWeekday = firstDay.getDay();
+    const daysInMonth = new Date(vm.getFullYear(), vm.getMonth()+1, 0).getDate();
+
+    for(let i=0;i<startWeekday;i++){ calDays.appendChild(document.createElement('div')); }
+
+    const todayISO = ymd(today);
+    for(let day=1; day<=daysInMonth; day++){
+      const dEl=document.createElement('button');
+      dEl.type="button"; dEl.className="cal-day"; dEl.textContent=String(day);
+      const d = new Date(vm.getFullYear(), vm.getMonth(), day);
+      const iso = ymd(d);
+      const isPast = d < today;
+      if(isPast){ dEl.classList.add('disabled','muted'); dEl.disabled=true; }
+      if(selectedISO===iso) dEl.classList.add('selected');
+      if(iso===todayISO) dEl.setAttribute('aria-current','date');
+      dEl.onclick = ()=>{ setSelectedISO(iso, true); };
+      calDays.appendChild(dEl);
+    }
+  }
+
+  function setSelectedISO(iso, syncNative=false){
+    selectedISO = iso; selectedTime = "";
+    if(calDays){
+      [...calDays.querySelectorAll('.cal-day')].forEach(x=>x.classList.remove('selected'));
+      const dayNum = Number(iso.split('-')[2]);
+      const btns = [...calDays.querySelectorAll('.cal-day')];
+      const match = btns.find(b => Number(b.textContent)===dayNum);
+      if(match) match.classList.add('selected');
+    }
+    if(syncNative && nativeDate){ nativeDate.value = iso; }
+    renderTimes(); updateConfirmState();
+  }
+
+  function getSlotsForDate(iso){
+    if(!iso) return [];
+    const d = fromISO(iso);
+    const dow = d.getDay();
+    const weekdaySlots = ["9:00 AM","10:30 AM","12:00 PM","2:00 PM","3:30 PM","5:00 PM"];
+    const weekendSlots = ["10:00 AM","12:00 PM","2:00 PM"];
+    return (dow===0 || dow===6) ? weekendSlots : weekdaySlots;
+  }
+
+  function renderTimes(){
+    timeList.innerHTML = "";
+    const slots = getSlotsForDate(selectedISO);
+    slots.forEach(t=>{
+      const b=document.createElement('button');
+      b.type="button"; b.className="time-pill"+(t===selectedTime?' active':''); b.textContent=t;
+      b.onclick=()=>{ selectedTime = t; [...timeList.children].forEach(x=>x.classList.remove('active')); b.classList.add('active'); updateConfirmState(); };
+      timeList.appendChild(b);
+    });
+  }
+
+  function updateConfirmState(){
+    const ok = !!(selectedISO && selectedTime && nName.value.trim() && nEmail.value.trim());
+    nConfirm.disabled = !ok;
+  }
+
+  if(prevBtn) prevBtn.onclick = ()=>{ viewDate.setMonth(viewDate.getMonth()-1); renderCalendar(); };
+  if(nextBtn) nextBtn.onclick = ()=>{ viewDate.setMonth(viewDate.getMonth()+1); renderCalendar(); };
+
+  if(nativeDate){
+    const today = new Date();
+    nativeDate.min = `${today.getFullYear()}-${String(today.getMonth()+1).padStart(2,'0')}-${String(today.getDate()).padStart(2,'0')}`;
+    const max = new Date(); max.setDate(max.getDate()+90);
+    nativeDate.max = `${max.getFullYear()}-${String(max.getMonth()+1).padStart(2,'0')}-${String(max.getDate()).padStart(2,'0')}`;
+
+    nativeDate.addEventListener('change', (e)=>{
+      if(!e.target.value) return;
+      const iso = e.target.value;
+      viewDate = fromISO(iso);
+      renderCalendar();
+      setSelectedISO(iso, false);
+    });
+  }
+
+  [nName,nEmail,nPhone,nNotes,nType,nMode].forEach(el=>{
+    if(el) el.addEventListener('input', updateConfirmState);
+    if(el && el.tagName==='SELECT') el.addEventListener('change', updateConfirmState);
+  });
+
+  if(nConfirm){
+    nConfirm.onclick = ()=>{
+      const dateNice = new Date(selectedISO).toLocaleDateString(undefined,{weekday:'short',month:'short',day:'numeric',year:'numeric'});
+      const subject = enc("Notary Appointment — Affidavit / Commissioning");
+      const lines = [
+        "Hi Liberty Legal Hub,",
+        "",
+        "I'd like to schedule a Notary/Commissioning appointment.",
+        "",
+        `Name: ${nName.value.trim()}`,
+        `Email: ${nEmail.value.trim()}`,
+        `Phone: ${nPhone.value.trim() || "N/A"}`,
+        `Purpose: ${nType.value}`,
+        `Mode: ${nMode.value}`,
+        `Preferred Date: ${dateNice}`,
+        `Preferred Time: ${selectedTime}`,
+        "",
+        "Notes:",
+        (nNotes.value.trim() || "(none)"),
+        "",
+        "Please confirm availability or the nearest alternative. Thank you!"
+      ];
+      const body = enc(lines.join("\n"));
+      const mailto = `mailto:${encodeURIComponent(DEST_EMAIL)}?subject=${subject}&body=${body}`;
+
+      document.getElementById('nSummary').innerHTML = `Requested: <strong>${safe(nType.value)}</strong> (${safe(nMode.value)}) — <strong>${safe(dateNice)}</strong> at <strong>${safe(selectedTime)}</strong>
+      <br/>A draft email will open to <strong>${safe(DEST_EMAIL)}</strong>.`;
+
+      document.getElementById('nMail').setAttribute('href', mailto);
+      document.getElementById('nCopy').onclick = async ()=>{ try{
+          await navigator.clipboard.writeText(`To: ${DEST_EMAIL}\nSubject: Notary Appointment — Affidavit / Commissioning\n\n${decodeURIComponent(body)}`);
+          document.getElementById('nCopy').textContent="Copied!"; setTimeout(()=> document.getElementById('nCopy').textContent="Copy Email Text", 1600);
+        }catch(e){ alert("Copy failed. Use Open Email App instead."); } };
+
+      nDone.style.display="block";
+      setTimeout(()=>{ window.location.href = mailto; }, 350);
+    };
+  }
+
+  if(calDays) {
+    renderCalendar();
+    const tomorrow = new Date(); tomorrow.setDate(tomorrow.getDate()+1);
+    const iso = `${tomorrow.getFullYear()}-${String(tomorrow.getMonth()+1).padStart(2,'0')}-${String(tomorrow.getDate()).padStart(2,'0')}`;
+    if(nativeDate) nativeDate.value = iso;
+    setSelectedISO(iso, true);
+  }
+})();
+
+/* Menu toggle */
+(function(){
+  const btn = document.getElementById('menu-btn');
+  const nav = document.getElementById('mainnav');
+  if(btn && nav){
+    btn.addEventListener('click', ()=>{
+      const isOpen = nav.classList.toggle('open');
+      btn.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+      btn.textContent = isOpen ? 'Close' : 'Menu';
+    });
+  }
+})();
+</script>
+</body>
+</html>
